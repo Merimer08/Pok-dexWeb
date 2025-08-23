@@ -415,4 +415,59 @@ h1 {
     letter-spacing: 1px;
     border: 1px solid rgba(0, 0, 0, 0.2);
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}/* =================================== */
+/* --- DISEÑO RESPONSIVO DEL MODAL --- */
+/* =================================== */
+
+/* Estilos para pantallas pequeñas (móviles) */
+@media (max-width: 768px) {
+    .modal {
+        padding: 20px;
+        max-height: 90vh; /* Evita que el modal sea más alto que la pantalla */
+        overflow-y: auto; /* Permite hacer scroll si el contenido es muy largo */
+    }
+
+    .modal-header .name {
+        font-size: 1.2rem; /* Reducimos el tamaño del nombre */
+    }
+
+    .modal-body {
+        flex-direction: column; /* Apila imagen y estadísticas */
+        align-items: center; /* Centra los elementos */
+    }
+
+    .modal-image-container img {
+        width: 120px; /* Hacemos la imagen un poco más pequeña */
+        height: 120px;
+    }
+
+    .modal-stats-container {
+        /* Hacemos que la lista y el gráfico se pongan uno al lado del otro */
+        flex-direction: row; 
+        gap: 15px;
+        align-items: center;
+    }
+
+    .stats-text-container {
+        flex: 1; /* Ocupa el espacio disponible */
+    }
+    .stats-chart-container {
+        flex: 1; /* Ocupa el espacio disponible */
+        max-width: 200px; /* Limitamos el tamaño del gráfico */
+    }
+
+    .stat-item {
+        font-size: 0.7rem; /* Reducimos el tamaño de la fuente de las estadísticas */
+    }
+}
+
+/* Ajuste para pantallas muy pequeñas */
+@media (max-width: 480px) {
+    .modal-stats-container {
+        /* Volvemos a apilar la lista y el gráfico para que no se vean apretados */
+        flex-direction: column; 
+    }
+    .stats-chart-container {
+        max-width: 100%;
+    }
 }
