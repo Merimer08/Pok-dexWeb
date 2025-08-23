@@ -1,0 +1,26 @@
+Versión Detallada (Ideal para LinkedIn o un CV digital)
+Pokédex Retro con Efectos Animados
+
+Ver Proyecto en Vivo | Código en GitHub
+(Recuerda ajustar el enlace si renombraste el repositorio)
+
+Diseñé y codifiqué 18 animaciones únicas y temáticas con CSS puro (@keyframes, transformaciones, gradientes) para representar visualmente cada tipo de Pokémon, creando una experiencia de usuario altamente inmersiva y dinámica.
+
+Desarrollé la lógica de la aplicación con JavaScript moderno (Async/Await) para consumir datos de la PokéAPI, implementando una galería con scroll infinito que carga los datos por lotes para optimizar el rendimiento.
+
+Integré la librería Chart.js para visualizar las estadísticas de los Pokémon en un gráfico de radar interactivo dentro de una ventana modal dinámica.
+
+Construí una funcionalidad de búsqueda en tiempo real y una lógica de negocio para priorizar los efectos visuales en Pokémon de doble tipo (ej. mostrando el efecto "Volador" sobre "Normal").
+
+Versión Concisa (Perfecta para un CV de una página)
+Pokédex Retro con Efectos Animados
+
+Ver Proyecto en Vivo | Código en GitHub
+
+Desarrollé una Pokédex interactiva con datos de la PokéAPI, destacando por la creación de 18 efectos visuales únicos para cada tipo de Pokémon mediante animaciones avanzadas de CSS.
+
+Implementé funcionalidades clave con JavaScript (ES6+), incluyendo scroll infinito, un buscador en tiempo real y una lógica para priorizar la visualización en Pokémon de doble tipo.
+
+Integré Chart.js para mostrar estadísticas de Pokémon en un gráfico de radar dinámico dentro de una vista modal responsiva.
+
+Consejo: Coloca la versión que prefieras en la sección de "Proyectos" de tu CV. Ambas demuestran de forma muy efectiva tus habilidades como desarrolladora en CSS, JavaScript, consumo de APIs y la integración de librerías externas.
