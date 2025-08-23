@@ -60,197 +60,154 @@ const createPokemonCard = (pokemon) => {
     const id = pokemon.id.toString().padStart(3, '0');
     const sprite = pokemon.sprites.front_default;
 
+    // Lógica para crear las insignias de tipo
+    const types = pokemon.types.map(typeInfo => typeInfo.type.name);
+    const typesHTML = types.map(type => {
+        const typeColor = typeColors[type] || '#A8A878';
+        return `<span class="pokemon-type-badge" style="background-color: ${typeColor}">${type}</span>`;
+    }).join('');
+
     card.innerHTML = `
         <div class="pokemon-frame-container">
             <div class="pokemon-display">
                 <img class="pokemon-sprite" src="${sprite}" alt="${name}">
             </div>
             <img class="pokemon-frame" src="img/image.png" alt="Pokemon Frame">
+            <div class="pokemon-types">${typesHTML}</div>
             <div class="pokemon-name">${name}</div>
             <div class="pokemon-number">#${id}</div>
         </div>
     `;
 
-    const main_type = pokemon.types[0].type.name;
-    const pokemonDisplay = card.querySelector('.pokemon-display');
+    // --- LÓGICA PARA ELEGIR EL TIPO DE EFECTO (CORREGIDA Y EN SU SITIO) ---
+    let main_type;
+    if (pokemon.types.length > 1 && pokemon.types[0].type.name === 'normal') {
+        main_type = pokemon.types[1].type.name;
+    } else if (pokemon.types.length > 1 && pokemon.types[1].type.name === 'normal') {
+        main_type = pokemon.types[0].type.name;
+    } else {
+        main_type = pokemon.types[0].type.name;
+    }
 
-    let effectContainer = document.createElement('div');
+    const pokemonDisplay = card.querySelector('.pokemon-display');
+    const effectContainer = document.createElement('div');
     effectContainer.classList.add('effect-container');
 
-    // Aquí empieza el SWITCH para los efectos
+    // --- SWITCH COMPLETO CON TODOS LOS EFECTOS ---
     switch (main_type) {
         case 'fire':
             effectContainer.classList.add('fire-effect');
-            effectContainer.innerHTML = '<div class="flame"></div>';
+            effectContainer.innerHTML = '<div class="flame"></div><div class="jet"></div>';
             pokemonDisplay.style.backgroundColor = '#4d1808';
             break;
-
         case 'water':
             effectContainer.classList.add('water-effect');
-            appendMany(effectContainer, 8, 'bubble', () => `
-            width:${rand(8, 20)}px; height:${rand(8, 20)}px;
-            left:${rand(5, 95)}%; animation-delay:${rand(0, 3)}s;
-            animation-duration:${rand(3, 6)}s;`);
-            pokemonDisplay.style.backgroundColor = '#1a3a5a';
+            effectContainer.appendChild(Object.assign(document.createElement('div'), { className: 'vortex' }));
+            const cA = document.createElement('div'); cA.className = 'curtain';
+            const cB = document.createElement('div'); cB.className = 'curtain';
+            effectContainer.append(cA, cB);
+            pokemonDisplay.style.backgroundColor = '#173b62';
             break;
-
         case 'grass':
             effectContainer.classList.add('grass-effect');
-            // Creamos 10 hojas que caen con diferentes retrasos y posiciones
-            appendMany(effectContainer, 10, 'leaf', () => `
-        left: ${rand(0, 100)}%;
-        animation-delay: ${rand(0, 3)}s;
-        animation-duration: ${rand(2.5, 4)}s;`);
+            appendMany(effectContainer, 10, 'leaf', () => `left: ${rand(0, 100)}%; animation-delay: ${rand(0, 3)}s; animation-duration: ${rand(2.5, 4)}s;`);
             pokemonDisplay.style.backgroundColor = '#2d4b1e';
             break;
-
-
         case 'electric':
             effectContainer.classList.add('electric-effect');
             effectContainer.innerHTML = '<div class="bolt"></div><div class="bolt"></div><div class="bolt"></div>';
+            appendMany(effectContainer, 8, 'spark', () => `left:${rand(5, 95)}%; top:${rand(10, 90)}%; --t:${rand(0.9, 1.6)}s;`);
             pokemonDisplay.style.backgroundColor = '#5a5018';
             break;
-
         case 'ground':
             effectContainer.classList.add('ground-effect');
-            // Creamos 3 pilares con diferentes alturas y retrasos
-            appendMany(effectContainer, 3, 'pillar', () => `
-        height:${rand(30, 70)}%; 
-        left:${rand(5, 85)}%; 
-        animation-delay:${rand(0, 0.4)}s;`);
+            appendMany(effectContainer, 3, 'pillar', () => `height:${rand(30, 70)}%; left:${rand(5, 85)}%; animation-delay:${rand(0, 0.4)}s;`);
             pokemonDisplay.style.backgroundColor = '#5d4e2c';
             break;
         case 'rock':
             effectContainer.classList.add('rock-effect');
-            appendMany(effectContainer, 4, 'shard', () => `
-            width:${rand(14, 24)}px; height:${rand(14, 24)}px;
-            left:${rand(5, 95)}%; animation-delay:${rand(0, 4)}s;`);
+            appendMany(effectContainer, 6, 'boulder', () => `left:${rand(0, 80)}%; top:${rand(-20, 0)}%; width:${rand(18, 30)}px; height:${rand(18, 30)}px; --t:${rand(1.2, 1.9)}s;`);
             pokemonDisplay.style.backgroundColor = '#4a4018';
             break;
-
         case 'fairy':
             effectContainer.classList.add('fairy-effect');
-            // Creamos el orbe de luz central
-            const orb = document.createElement('div');
-            orb.className = 'fairy-orb';
+            const orb = document.createElement('div'); orb.className = 'fairy-orb';
             effectContainer.appendChild(orb);
-            // Añadimos las chispas que emanan del orbe
-            appendMany(effectContainer, 8, 'spark', () => `
-        left:${rand(5, 95)}%; 
-        top:${rand(5, 95)}%;
-        animation-delay:${rand(0, 2.5)}s;`);
+            appendMany(effectContainer, 8, 'spark', () => `left:${rand(5, 95)}%; top:${rand(5, 95)}%; animation-delay:${rand(0, 2.5)}s;`);
             pokemonDisplay.style.backgroundColor = '#6b4551';
             break;
-
         case 'poison':
             effectContainer.classList.add('poison-effect');
-            appendMany(effectContainer, 6, 'toxin', () => `
-        width:${rand(18, 36)}px; height:${rand(18, 36)}px;
-        left:${rand(5, 85)}%; top:${rand(10, 80)}%;
-        animation-delay:${rand(0, 3.5)}s;`);
-
-            // Esta es la parte que crea las calaveras
+            appendMany(effectContainer, 6, 'toxin', () => `width:${rand(18, 36)}px; height:${rand(18, 36)}px; left:${rand(5, 85)}%; top:${rand(10, 80)}%; animation-delay:${rand(0, 3.5)}s;`);
             appendMany(effectContainer, 2, 'skull', (i) => {
-                const el = document.createElement('div');
-                el.className = 'skull';
-                el.style.cssText = `
-            left:${rand(10, 80)}%; top:${rand(10, 70)}%;
-            font-size:${rand(16, 22)}px; animation-delay:${rand(0, 4)}s;`;
-                el.innerHTML = '💀'; // <-- Asegúrate de que esta línea esté
+                const el = document.createElement('div'); el.className = 'skull';
+                el.style.cssText = `left:${rand(10, 80)}%; top:${rand(10, 70)}%; font-size:${rand(16, 22)}px; animation-delay:${rand(0, 4)}s;`;
+                el.innerHTML = '💀';
                 effectContainer.appendChild(el);
             });
             pokemonDisplay.style.backgroundColor = '#4d194d';
             break;
         case 'bug':
             effectContainer.classList.add('bug-effect');
-            // Crea un enjambre de partículas en lugar de un solo punto
-            appendMany(effectContainer, 10, 'swarm-particle', () => `
-        top: ${rand(40, 90)}%;
-        left: ${rand(10, 90)}%;
-        animation-delay: ${rand(0, 2)}s;
-        animation-duration: ${rand(1.5, 2.5)}s;`);
+            appendMany(effectContainer, 10, 'swarm-particle', () => `top: ${rand(40, 90)}%; left: ${rand(10, 90)}%; animation-delay: ${rand(0, 2)}s; animation-duration: ${rand(1.5, 2.5)}s;`);
             pokemonDisplay.style.backgroundColor = '#4e550f';
             break;
-
         case 'dragon':
             effectContainer.classList.add('dragon-effect');
+            effectContainer.appendChild(Object.assign(document.createElement('div'), { className: 'aura' }));
             pokemonDisplay.style.backgroundColor = '#30186b';
             break;
-
         case 'psychic':
             effectContainer.classList.add('psychic-effect');
+            effectContainer.appendChild(Object.assign(document.createElement('div'), { className: 'wave' }));
+            effectContainer.appendChild(Object.assign(document.createElement('div'), { className: 'flash' }));
             pokemonDisplay.style.backgroundColor = '#61253b';
             break;
-
         case 'flying':
             effectContainer.classList.add('flying-effect');
-            // Crea ráfagas de viento que cruzan la pantalla
-            appendMany(effectContainer, 3, 'gust', () => `
-        top: ${rand(0, 80)}%;
-        animation-delay: ${rand(0, 3)}s;`);
+            appendMany(effectContainer, 3, 'gust', () => `top: ${rand(0, 80)}%; animation-delay: ${rand(0, 3)}s;`);
             pokemonDisplay.style.backgroundColor = '#4e426b';
             break;
-
         case 'fighting':
             effectContainer.classList.add('fighting-effect');
-            for (let i = 0; i < 5; i++) {
-                const ln = document.createElement('div');
-                ln.className = 'line';
-                ln.style.cssText = `
-              width:100%; height:2px; top:50%;
-              transform:rotate(${i * 72}deg);
-              animation-delay:${i * 0.12}s;`;
-                effectContainer.appendChild(ln);
-            }
+            effectContainer.appendChild(Object.assign(document.createElement('div'), { className: 'ki' }));
             pokemonDisplay.style.backgroundColor = '#4d1310';
             break;
-
         case 'normal':
             effectContainer.classList.add('normal-effect');
-            // Creamos el contenedor del destello de impacto
-            const burst = document.createElement('div');
-            burst.className = 'impact-burst';
-            // Añadimos 6 líneas y las rotamos para formar una estrella
+            const burst = document.createElement('div'); burst.className = 'impact-burst';
             for (let i = 0; i < 6; i++) {
-                const line = document.createElement('div');
-                line.className = 'impact-line';
+                const line = document.createElement('div'); line.className = 'impact-line';
                 line.style.transform = `rotate(${i * 30}deg)`;
                 burst.appendChild(line);
             }
             effectContainer.appendChild(burst);
             pokemonDisplay.style.backgroundColor = '#4e4e39';
             break;
-
         case 'ice':
             effectContainer.classList.add('ice-effect');
-            appendMany(effectContainer, 10, 'flake', () => `
-            width:${rand(3, 8)}px; height:${rand(3, 8)}px;
-            left:${rand(0, 100)}%; animation-delay:${rand(0, 5)}s;
-            animation-duration:${rand(5, 9)}s;`);
-            pokemonDisplay.style.backgroundColor = '#476868';
+            appendMany(effectContainer, 6, 'crystal', () => `left:${rand(10, 85)}%; bottom:${rand(5, 60)}%; transform: translate(-50%,0) scale(.2); --t:${rand(0.9, 1.5)}s; animation-delay:${rand(0, .6)}s;`);
+            pokemonDisplay.style.backgroundColor = '#3a5961';
             break;
-
         case 'ghost':
             effectContainer.classList.add('ghost-effect');
+            const apparition = document.createElement('div'); apparition.className = 'apparition';
+            effectContainer.appendChild(apparition);
             const w1 = document.createElement('div'); w1.className = 'wisp'; w1.style.cssText = 'top:10%;left:12%;';
             const w2 = document.createElement('div'); w2.className = 'wisp'; w2.style.cssText = 'top:42%;left:44%;animation-delay:3s;';
             effectContainer.append(w1, w2);
             pokemonDisplay.style.backgroundColor = '#322845';
             break;
-
         case 'steel':
             effectContainer.classList.add('steel-effect');
-            effectContainer.innerHTML = '<div class="glare"></div>';
+            effectContainer.innerHTML = '<div class="glare"></div><div class="rim"></div>';
             pokemonDisplay.style.backgroundColor = '#565662';
             break;
-
         case 'dark':
             effectContainer.classList.add('dark-effect');
-            // Añade un aura que crece y decrece
             effectContainer.innerHTML = '<div class="dark-aura"></div>';
             pokemonDisplay.style.backgroundColor = '#342820';
             break;
-
         default:
             pokemonDisplay.style.backgroundColor = typeColors[main_type] || '#A8A878';
             break;
@@ -291,7 +248,7 @@ const handleSearch = async () => {
 
     const pokemonPromises = filteredIndex.map(p => fetch(p.url).then(res => res.json()));
     const searchResultsData = await Promise.all(pokemonPromises);
-
+    
     pokedexContainer.innerHTML = '';
     searchResultsData.forEach(createPokemonCard);
 };
@@ -302,7 +259,6 @@ const openModal = (pokemon) => {
     const id = pokemon.id.toString().padStart(3, '0');
     const image = pokemon.sprites.other['official-artwork'].front_default;
 
-    // NUEVO: Creamos el HTML para los tipos de Pokémon
     const types = pokemon.types.map(typeInfo => typeInfo.type.name);
     const typesHTML = types.map(type => {
         const typeColor = typeColors[type] || '#A8A878';
@@ -339,9 +295,8 @@ const openModal = (pokemon) => {
         </div>
     `;
     
-
     createStatsChart(pokemon.stats);
-
+    
     modalContainer.classList.add('active');
     document.getElementById('close-modal-btn').addEventListener('click', () => modalContainer.classList.remove('active'));
 };
